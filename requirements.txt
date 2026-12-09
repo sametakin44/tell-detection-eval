@@ -1,0 +1,15 @@
+# Tested in Google Colab (Python 3, late 2026). Most packages are pre-installed there.
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+geopandas
+shapely
+pyproj
+rasterio
+pyarrow
+matplotlib
+requests
+SPARQLWrapper
+earthengine-api

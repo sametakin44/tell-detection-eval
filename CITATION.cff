@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper (reference to be completed on publication)."
+title: "Tell detection evaluation: code release"
+type: software
+license: MIT
+authors:
+  - family-names: "Akın"
+    given-names: "Samet"
+    affiliation: "Istanbul Medipol University"
+  - family-names: "Özdemir"
+    given-names: "Mehmet Kemal"
+    affiliation: "Istanbul Medipol University"
+  - family-names: "Menze"
+    given-names: "Bjoern H."
+    affiliation: "University of Zurich"
+repository-code: "https://github.com/sametakin44/tell-detection-eval"

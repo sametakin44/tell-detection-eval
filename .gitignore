@@ -1,0 +1,20 @@
+# Never commit data, credentials or outputs
+*.geojson
+*.gpkg
+*.shp
+*.kmz
+*.kml
+*.tif
+*.tiff
+*.npy
+*.npz
+*.parquet
+data/
+outputs/
+paper_eval/
+.env
+*cookie*
+*token*
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
