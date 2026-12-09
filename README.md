@@ -8,7 +8,7 @@ The study trains a per-pixel random forest on Landsat 8/9 seasonal composites an
 
 | Folder | Contents |
 |---|---|
-| `notebooks/` | The 21 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
+| `notebooks/` | The 22 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
 | `src/feature_registry.py` | The feature-registry module (grid, file names and feature names per region) that notebooks 05–15 import. |
 | `paper/` | Scripts that draw the transfer figure, the budget-curve figure and the example-chips figure, plus the summary results they read. |
 | `PRESPECIFICATION.md` | Hypotheses and decision rules written before each analysis round, with dates, and the deviations. |
@@ -41,7 +41,8 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 | 13 | `13_figure_maps` | Draws the probability-map figure | eval11_figure2 |
 | 14 | `14_review_followups` | Area-matched record-source analysis, recall/precision–budget curves, practical scale | eval12_review_followups |
 | 15 | `15_second_region_budget` | Landscape budget in a second region (eastern central Anatolia) | eval13_second_region_budget |
-| 16 | `16_study_map_examples_desk_check` | Study-area map and region table, example image chips (Sentinel-2, GLO-30 hillshade) and the blind desk-check sheet | eval14_study_map_chips_deskcheck |
+| 16 | `16_study_map_examples_desk_check` | Study-area map and region table, example image chips (Sentinel-2, GLO-30 hillshade) and a blind desk-check sheet (the manual check was not carried out; see notebook 17) | eval14_study_map_chips_deskcheck |
+| 17 | `17_unmatched_flags` | What unmatched flags look like: built-up share, relief, slope and distance to the nearest record, with block-bootstrap CIs | eval15_unmatched_flags |
 
 Comments inside the notebooks sometimes refer to other notebooks by their working names (for example `eval07` or `dalga4_1a`); use the table above to map them. `eval05` was an internal audit notebook. It checked that the legacy composite definition in notebook 07 (`comp_pipeline`) and the features in `X.npy` match the original downloads pixel for pixel. It is not included because its result is reproduced by the known-answer checks inside notebooks 07 and 11.
 
@@ -61,7 +62,8 @@ Notebooks 07–15 accept two environment flags for testing without Earth Engine 
 | Residual correlogram | 10 |
 | Probability maps (Figure 2) | 11, 13 |
 | Second-region budget | 15 |
-| Example image chips and desk check of high-scoring points | 16 (figure assembled with `paper/make_fig_examples.py`) |
+| Example image chips | 16 (figure assembled with `paper/make_fig_examples.py`) |
+| Composition of unmatched flags | 17 |
 | Pre-specified hypotheses (Table 3) | headers of 07, 08 and 10; see `PRESPECIFICATION.md` |
 
 ## Data sources
