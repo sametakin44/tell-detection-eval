@@ -37,3 +37,4 @@ The exact wording of every rule is in the first markdown cell of each notebook.
 - The background-negative proximity check (7 Dec 2026, notebook 12).
 - The area-matched record-source analysis and the budget curves (8 Dec 2026, notebook 14).
 - The second-region landscape budget (notebook 15).
+- The study-area map, example chips and the blind desk check of high-scoring points (9 Dec 2026, notebook 16).

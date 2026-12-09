@@ -13,3 +13,5 @@ matplotlib
 requests
 SPARQLWrapper
 earthengine-api
+openpyxl
+Pillow

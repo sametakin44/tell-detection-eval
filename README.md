@@ -8,9 +8,9 @@ The study trains a per-pixel random forest on Landsat 8/9 seasonal composites an
 
 | Folder | Contents |
 |---|---|
-| `notebooks/` | The 20 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
+| `notebooks/` | The 21 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
 | `src/feature_registry.py` | The feature-registry module (grid, file names and feature names per region) that notebooks 05–15 import. |
-| `paper/` | Scripts that draw Figure 1 (AUC and transfer) and the budget-curve figure, plus the summary results they read. |
+| `paper/` | Scripts that draw the transfer figure, the budget-curve figure and the example-chips figure, plus the summary results they read. |
 | `PRESPECIFICATION.md` | Hypotheses and decision rules written before each analysis round, with dates, and the deviations. |
 
 **Not included, on purpose:** site coordinates, site polygons, training-sample locations, probability rasters and any file derived from EAMENA records. EAMENA's terms restrict the redistribution of site locations because of looting risk, and we apply the same rule to all sources. Everything can be regenerated from the original sources with the notebooks (see *Data sources*).
@@ -41,6 +41,7 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 | 13 | `13_figure_maps` | Draws the probability-map figure | eval11_figure2 |
 | 14 | `14_review_followups` | Area-matched record-source analysis, recall/precision–budget curves, practical scale | eval12_review_followups |
 | 15 | `15_second_region_budget` | Landscape budget in a second region (eastern central Anatolia) | eval13_second_region_budget |
+| 16 | `16_study_map_examples_desk_check` | Study-area map and region table, example image chips (Sentinel-2, GLO-30 hillshade) and the blind desk-check sheet | eval14_study_map_chips_deskcheck |
 
 Comments inside the notebooks sometimes refer to other notebooks by their working names (for example `eval07` or `dalga4_1a`); use the table above to map them. `eval05` was an internal audit notebook. It checked that the legacy composite definition in notebook 07 (`comp_pipeline`) and the features in `X.npy` match the original downloads pixel for pixel. It is not included because its result is reproduced by the known-answer checks inside notebooks 07 and 11.
 
@@ -50,15 +51,17 @@ Notebooks 07–15 accept two environment flags for testing without Earth Engine 
 
 | Paper item | Notebook |
 |---|---|
-| Site database, tiers, label sources (Section 2, Table 1) | 01a–03 |
+| Site database, tiers, record sources (Section 2, Table 1) | 01a–03, 16 |
+| Study-area map (Figure 1) | 16 |
 | Feature sets F0, F0R, F1A, F1 (Table 2) | 04a–05, 09, 10 |
-| Within-region AUC and transfer (Table 4, Figure 1) | 09, 10 |
+| Within-region AUC and transfer (transfer figure) | 09, 10 |
 | Landscape budget and baselines (Table 5, budget curves) | 10, 14 |
 | Record source / provenance (Table 6, area matching) | 10, 11, 14 |
 | Negative sampling and background-negative check | 10, 12 |
 | Residual correlogram | 10 |
 | Probability maps (Figure 2) | 11, 13 |
 | Second-region budget | 15 |
+| Example image chips and desk check of high-scoring points | 16 (figure assembled with `paper/make_fig_examples.py`) |
 | Pre-specified hypotheses (Table 3) | headers of 07, 08 and 10; see `PRESPECIFICATION.md` |
 
 ## Data sources
@@ -72,6 +75,7 @@ Notebooks 07–15 accept two environment flags for testing without Earth Engine 
 | Wikidata | query.wikidata.org (downloaded in 01a) | CC0 |
 | OpenStreetMap | Overpass API (downloaded in 01a/01b) | ODbL |
 | Landsat 8/9 Collection 2 Level 2 | Google Earth Engine (`LANDSAT/LC08/C02/T1_L2`, `LANDSAT/LC09/C02/T1_L2`) | USGS, public domain |
+| Sentinel-2 Level-2A | Google Earth Engine (`COPERNICUS/S2_SR_HARMONIZED`), example chips only | Copernicus open licence |
 | Copernicus GLO-30 DEM | Google Earth Engine (`COPERNICUS/DEM/GLO30`) | Copernicus DEM licence |
 | GHSL built-up surface | Google Earth Engine (JRC GHS-BUILT-S) | CC BY 4.0 |
 
