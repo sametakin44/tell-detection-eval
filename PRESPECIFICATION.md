@@ -38,3 +38,4 @@ The exact wording of every rule is in the first markdown cell of each notebook.
 - The area-matched record-source analysis and the budget curves (8 Dec 2026, notebook 14).
 - The second-region landscape budget (notebook 15).
 - The study-area map and example chips (9 Dec 2026, notebook 16) and the composition of unmatched flags (9 Dec 2026, notebook 17).
+- Learned baselines, precision to site footprints, record source inside the Menze–Ur footprint with size matching, site types and retention by size (9 Dec 2026, notebook 18). Added after external reviews of the draft.

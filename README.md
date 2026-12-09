@@ -1,6 +1,6 @@
 # Tell detection evaluation: code release
 
-Code for the paper *"[TITLE TO BE ADDED ON ACCEPTANCE]"* by Samet Akın, Mehmet Kemal Özdemir and Bjoern H. Menze (submitted to *Archaeological Prospection*).
+Code for the paper *"[TITLE TO BE ADDED ON ACCEPTANCE]"* by Samet Akın, Emirhan Pehlevan, Mehmet Kemal Özdemir and Bjoern H. Menze (submitted to *Archaeological Prospection*).
 
 The study trains a per-pixel random forest on Landsat 8/9 seasonal composites and Copernicus GLO-30 terrain features to detect settlement mounds (tells, höyük) in seven regions of Upper Mesopotamia and Anatolia. Its focus is **evaluation**: spatial block cross-validation, transfer between regions, a landscape "inspection budget", simple settlement and relief baselines, and how results depend on which inventory defines a "site".
 
@@ -13,7 +13,7 @@ The study trains a per-pixel random forest on Landsat 8/9 seasonal composites an
 | `paper/` | Scripts that draw the transfer figure, the budget-curve figure and the example-chips figure, plus the summary results they read. |
 | `PRESPECIFICATION.md` | Hypotheses and decision rules written before each analysis round, with dates, and the deviations. |
 
-**Not included, on purpose:** site coordinates, site polygons, training-sample locations, probability rasters and any file derived from EAMENA records. EAMENA's terms restrict the redistribution of site locations because of looting risk, and we apply the same rule to all sources. Everything can be regenerated from the original sources with the notebooks (see *Data sources*).
+**Not included, on purpose:** site coordinates, site polygons, training-sample locations, score rasters and any file derived from EAMENA records. EAMENA's terms restrict the redistribution of site locations because of looting risk, and we apply the same rule to all sources. Everything can be regenerated from the original sources with the notebooks (see *Data sources*).
 
 ## Run order
 
@@ -36,17 +36,19 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 | 08 | `08_round2_budget_rules` | Round 2: adoption rules for context features and village-only negatives at a fixed landscape budget | eval06b_budget_matched |
 | 09 | `09_true_monthly_all_regions` | Corrected true-monthly composites (**F1**) for all regions; within-region, Khabur-only and leave-one-region-out transfer | eval07_true_monthly_all_regions |
 | 10 | `10_round3_H5_H8_baselines` | Round 3 (H5–H8): F1A and F0R controls, record source, landscape budget against GHSL and TPI baselines, negative-sampling trap, residual correlogram | eval08_v2_baseline_fix |
-| 11 | `11_posthoc_H8_split_and_maps` | Post-hoc three-way record-source split and out-of-fold probability map tiles | eval09_h8_maps |
+| 11 | `11_posthoc_H8_split_and_maps` | Post-hoc three-way record-source split and out-of-fold score-map tiles | eval09_h8_maps |
 | 12 | `12_negative_proximity_check` | Distance of background negatives to records; sensitivity of the test set | eval10_negative_check |
-| 13 | `13_figure_maps` | Draws the probability-map figure | eval11_figure2 |
+| 13 | `13_figure_maps` | Draws the first version of the score-map figure (superseded by 19) | eval11_figure2 |
 | 14 | `14_review_followups` | Area-matched record-source analysis, recall/precision–budget curves, practical scale | eval12_review_followups |
 | 15 | `15_second_region_budget` | Landscape budget in a second region (eastern central Anatolia) | eval13_second_region_budget |
 | 16 | `16_study_map_examples_desk_check` | Study-area map and region table, example image chips (Sentinel-2, GLO-30 hillshade) and a blind desk-check sheet (the manual check was not carried out; see notebook 17) | eval14_study_map_chips_deskcheck |
 | 17 | `17_unmatched_flags` | What unmatched flags look like: built-up share, relief, slope and distance to the nearest record, with block-bootstrap CIs | eval15_unmatched_flags |
+| 18 | `18_review_followups_2` | Learned baselines (RF on terrain only; RF on terrain + built-up share), precision to site footprints and Kvamme's gain, record source inside the Menze–Ur search footprint with size matching, recorded site types and retention by site size | eval16_review_followups |
+| 19 | `19_figure_maps_final` | Final score-map figure; locations known only from EAMENA-derived sources are not drawn | eval11b_maps_no_restricted |
 
 Comments inside the notebooks sometimes refer to other notebooks by their working names (for example `eval07` or `dalga4_1a`); use the table above to map them. `eval05` was an internal audit notebook. It checked that the legacy composite definition in notebook 07 (`comp_pipeline`) and the features in `X.npy` match the original downloads pixel for pixel. It is not included because its result is reproduced by the known-answer checks inside notebooks 07 and 11.
 
-Notebooks 07–15 accept two environment flags for testing without Earth Engine or Drive: `EVAL08_MOCK=1` generates synthetic inputs and `EVAL08_FAST=1` uses small sample sizes. Results from mock runs are meaningless and are only for checking that the code runs.
+Notebooks 07–18 accept two environment flags for testing without Earth Engine or Drive: `EVAL08_MOCK=1` generates synthetic inputs and `EVAL08_FAST=1` uses small sample sizes. Results from mock runs are meaningless and are only for checking that the code runs.
 
 ## Where each result in the paper comes from
 
@@ -56,14 +58,15 @@ Notebooks 07–15 accept two environment flags for testing without Earth Engine 
 | Study-area map (Figure 1) | 16 |
 | Feature sets F0, F0R, F1A, F1 (Table 2) | 04a–05, 09, 10 |
 | Within-region AUC and transfer (transfer figure) | 09, 10 |
-| Landscape budget and baselines (Table 5, budget curves) | 10, 14 |
-| Record source / provenance (Table 6, area matching) | 10, 11, 14 |
+| Landscape budget and baselines, incl. learned baselines (Table 5, budget curves) | 10, 14, 18 |
+| Record source / provenance (Table 6, area and size matching, Menze–Ur footprint) | 10, 11, 14, 18 |
 | Negative sampling and background-negative check | 10, 12 |
 | Residual correlogram | 10 |
-| Probability maps (Figure 2) | 11, 13 |
+| Score maps (map figure) | 11, 19 |
 | Second-region budget | 15 |
 | Example image chips | 16 (figure assembled with `paper/make_fig_examples.py`) |
-| Composition of unmatched flags | 17 |
+| Composition of unmatched flags, precision to site footprints | 17, 18 |
+| Recorded site types, retention by site size (Section 2) | 18 |
 | Pre-specified hypotheses (Table 3) | headers of 07, 08 and 10; see `PRESPECIFICATION.md` |
 
 ## Data sources
