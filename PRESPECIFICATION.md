@@ -39,3 +39,4 @@ The exact wording of every rule is in the first markdown cell of each notebook.
 - The second-region landscape budget (notebook 15).
 - The study-area map and example chips (9 Dec 2026, notebook 16) and the composition of unmatched flags (9 Dec 2026, notebook 17).
 - Learned baselines, precision to site footprints, record source inside the Menze–Ur footprint with size matching, site types and retention by size (9 Dec 2026, notebook 18). Added after external reviews of the draft.
+- Budget and size control inside the Menze–Ur search area, distance bands of flags, open-land ranking, negative-sampling experiment with controlled numbers of negatives, transfer without elevation, learned baselines in the second region and the 5 km buffer (26 Dec 2026, notebook 20). Added after a further external review of the draft.

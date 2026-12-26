@@ -1,6 +1,6 @@
 # Tell detection evaluation: code release
 
-Code for the paper *"[TITLE TO BE ADDED ON ACCEPTANCE]"* by Samet Akın, Emirhan Pehlevan, Mehmet Kemal Özdemir and Bjoern H. Menze (submitted to *Archaeological Prospection*).
+Code for the paper *"What accuracy metrics hide in satellite-based tell detection: landscape budgets, inherited labels and modern-village confusion in Upper Mesopotamia and Anatolia"* by Samet Akın, Emirhan Pehlevan, Mehmet Kemal Özdemir and Bjoern H. Menze (manuscript in preparation).
 
 The study trains a per-pixel random forest on Landsat 8/9 seasonal composites and Copernicus GLO-30 terrain features to detect settlement mounds (tells, höyük) in seven regions of Upper Mesopotamia and Anatolia. Its focus is **evaluation**: spatial block cross-validation, transfer between regions, a landscape "inspection budget", simple settlement and relief baselines, and how results depend on which inventory defines a "site".
 
@@ -8,9 +8,10 @@ The study trains a per-pixel random forest on Landsat 8/9 seasonal composites an
 
 | Folder | Contents |
 |---|---|
-| `notebooks/` | The 22 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
-| `src/feature_registry.py` | The feature-registry module (grid, file names and feature names per region) that notebooks 05–15 import. |
+| `notebooks/` | The 25 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
+| `src/feature_registry.py` | The feature-registry module (grid, file names and feature names per region) that notebooks 05–20 import. |
 | `paper/` | Scripts that draw the transfer figure, the budget-curve figure and the example-chips figure, plus the summary results they read. |
+| `results/` | Summary results of notebook 20 (`eval17_results.json`); no site locations. |
 | `PRESPECIFICATION.md` | Hypotheses and decision rules written before each analysis round, with dates, and the deviations. |
 
 **Not included, on purpose:** site coordinates, site polygons, training-sample locations, score rasters and any file derived from EAMENA records. EAMENA's terms restrict the redistribution of site locations because of looting risk, and we apply the same rule to all sources. Everything can be regenerated from the original sources with the notebooks (see *Data sources*).
@@ -35,7 +36,7 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 | 07 | `07_round1_H1_H4_khabur_pilot` | Round 1 (H1–H4), Khabur pilot: seasonality, village-only negatives, Sentinel-1, context features | eval06_village_seasonality_khabur |
 | 08 | `08_round2_budget_rules` | Round 2: adoption rules for context features and village-only negatives at a fixed landscape budget | eval06b_budget_matched |
 | 09 | `09_true_monthly_all_regions` | Corrected true-monthly composites (**F1**) for all regions; within-region, Khabur-only and leave-one-region-out transfer | eval07_true_monthly_all_regions |
-| 10 | `10_round3_H5_H8_baselines` | Round 3 (H5–H8): F1A and F0R controls, record source, landscape budget against GHSL and TPI baselines, negative-sampling trap, residual correlogram | eval08_v2_baseline_fix |
+| 10 | `10_round3_H5_H8_baselines` | Round 3 (H5–H8): F1A and F0R controls, record source, landscape budget against GHSL and TPI baselines, first negative-sampling experiment (superseded by 20), residual correlogram | eval08_v2_baseline_fix |
 | 11 | `11_posthoc_H8_split_and_maps` | Post-hoc three-way record-source split and out-of-fold score-map tiles | eval09_h8_maps |
 | 12 | `12_negative_proximity_check` | Distance of background negatives to records; sensitivity of the test set | eval10_negative_check |
 | 13 | `13_figure_maps` | Draws the first version of the score-map figure (superseded by 19) | eval11_figure2 |
@@ -49,7 +50,7 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 
 Comments inside the notebooks sometimes refer to other notebooks by their working names (for example `eval07` or `dalga4_1a`); use the table above to map them. `eval05` was an internal audit notebook. It checked that the legacy composite definition in notebook 07 (`comp_pipeline`) and the features in `X.npy` match the original downloads pixel for pixel. It is not included because its result is reproduced by the known-answer checks inside notebooks 07 and 11.
 
-Notebooks 07–18 accept two environment flags for testing without Earth Engine or Drive: `EVAL08_MOCK=1` generates synthetic inputs and `EVAL08_FAST=1` uses small sample sizes. Results from mock runs are meaningless and are only for checking that the code runs.
+Notebooks 07–18 and 20 accept two environment flags for testing without Earth Engine or Drive: `EVAL08_MOCK=1` generates synthetic inputs and `EVAL08_FAST=1` uses small sample sizes. Results from mock runs are meaningless and are only for checking that the code runs.
 
 ## Where each result in the paper comes from
 
@@ -59,14 +60,15 @@ Notebooks 07–18 accept two environment flags for testing without Earth Engine 
 | Study-area map (Figure 1) | 16 |
 | Feature sets F0, F0R, F1A, F1 (Table 2) | 04a–05, 09, 10 |
 | Within-region AUC and transfer (transfer figure) | 09, 10 |
-| Landscape budget and baselines, incl. learned baselines (Table 5, budget curves) | 10, 14, 18 |
-| Record source / provenance (Table 6, area and size matching, Menze–Ur footprint) | 10, 11, 14, 18 |
-| Negative sampling and background-negative check | 10, 12 |
+| Landscape budget and baselines, incl. learned baselines (Table 5, budget curves) | 10, 14, 18, 20 |
+| Record source / provenance (Table 6, area and size matching, Menze–Ur search area) | 10, 11, 14, 18, 20 |
+| Negative sampling and background-negative check | 20, 12 |
 | Residual correlogram | 10 |
 | Score maps (map figure) | 11, 19 |
-| Second-region budget | 15 |
+| Second-region budget and its learned baselines | 15, 20 |
+| Transfer without elevation, 5 km buffer | 20 |
 | Example image chips | 16 (figure assembled with `paper/make_fig_examples.py`) |
-| Composition of unmatched flags, precision to site footprints | 17, 18 |
+| Composition of unmatched flags, precision to site footprints, distance bands | 17, 18, 20 |
 | Recorded site types, retention by site size (Section 2) | 18 |
 | Pre-specified hypotheses (Table 3) | headers of 07, 08 and 10; see `PRESPECIFICATION.md` |
 
@@ -91,7 +93,7 @@ Python 3 in Google Colab. The main packages are in `requirements.txt`. Colab pre
 
 ## Licence
 
-Code: MIT (see `LICENSE`). The summary results in `paper/` are released under CC BY 4.0. Data from the sources above keep their own licences.
+Code: MIT (see `LICENSE`). The summary results in `paper/` and `results/` are released under CC BY 4.0. Data from the sources above keep their own licences.
 
 ## Citation
 
