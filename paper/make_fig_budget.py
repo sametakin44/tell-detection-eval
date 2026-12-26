@@ -3,7 +3,7 @@ c = pd.read_csv('budget_curves_khabur.csv'); BASE_RATE = 0.057
 LAB = {'model_F1': 'Model (F1)', 'model_F0': 'Model (F0)', 'base_GHSL': 'Built-up share', 'base_GHSL+TPI300': 'Built-up + TPI 300 m', 'base_TPI100': 'TPI 100 m', 'base_TPI300': 'TPI 300 m'}
 COL = {'model_F1': '#257de0', 'model_F0': '#84b9f3', 'base_GHSL': '#f47230', 'base_GHSL+TPI300': '#00b894', 'base_TPI100': '#a6a6a6', 'base_TPI300': '#555555'}
 LS = {'base_TPI100': '--', 'base_TPI300': '-.'}
-plt.rcParams.update({'font.size': 8.5, 'font.family': 'DejaVu Sans'})
+plt.rcParams.update({'pdf.fonttype': 42, 'font.size': 8.5, 'font.family': 'DejaVu Sans'})
 fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.6))
 for k in LAB:
     d = c[c.score == k]; lw = 2.0 if k == 'model_F1' else 1.2

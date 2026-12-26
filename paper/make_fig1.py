@@ -3,7 +3,7 @@ R = json.load(open('results_eval08.json'))
 regions = [('khabur','Khabur'),('harran','Harran'),('konya','Konya'),('ic_anadolu_dogu','E. central Anatolia'),
            ('guneydogu','SE Anatolia'),('bati_anadolu','W. Anatolia'),('kuzey_irak','N. Iraq')]
 series = [('A_within','Within region','#00b894','o'),('C_logo','Leave-one-region-out','#f47230','s'),('B_khabur_only','Khabur-only','#2563C9','D')]
-plt.rcParams.update({'font.size': 9, 'font.family': 'DejaVu Sans'})
+plt.rcParams.update({'pdf.fonttype': 42, 'font.size': 9, 'font.family': 'DejaVu Sans'})
 fig, ax = plt.subplots(figsize=(6.3, 3.6))
 off = {'A_within': 0.22, 'C_logo': 0.0, 'B_khabur_only': -0.22}
 for i, (k, lab) in enumerate(regions):

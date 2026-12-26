@@ -45,6 +45,7 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 | 17 | `17_unmatched_flags` | What unmatched flags look like: built-up share, relief, slope and distance to the nearest record, with block-bootstrap CIs | eval15_unmatched_flags |
 | 18 | `18_review_followups_2` | Learned baselines (RF on terrain only; RF on terrain + built-up share), precision to site footprints and Kvamme's gain, record source inside the Menze–Ur search footprint with size matching, recorded site types and retention by site size | eval16_review_followups |
 | 19 | `19_figure_maps_final` | Final score-map figure; locations known only from EAMENA-derived sources are not drawn | eval11b_maps_no_restricted |
+| 20 | `20_review_checks` | Distance bands of flags, budget and size control inside the Menze-Ur search area, open-land ranking, negative counts, transfer without elevation, second-region learned baselines, 5 km buffer | eval17_review_checks |
 
 Comments inside the notebooks sometimes refer to other notebooks by their working names (for example `eval07` or `dalga4_1a`); use the table above to map them. `eval05` was an internal audit notebook. It checked that the legacy composite definition in notebook 07 (`comp_pipeline`) and the features in `X.npy` match the original downloads pixel for pixel. It is not included because its result is reproduced by the known-answer checks inside notebooks 07 and 11.
 
