@@ -8,10 +8,10 @@ The study trains a per-pixel random forest on Landsat 8/9 seasonal composites an
 
 | Folder | Contents |
 |---|---|
-| `notebooks/` | The 25 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
+| `notebooks/` | The 26 Google Colab notebooks that produced every number in the paper, in run order. All outputs have been cleared. |
 | `src/feature_registry.py` | The feature-registry module (grid, file names and feature names per region) that notebooks 05–20 import. |
 | `paper/` | Scripts that draw the transfer figure, the budget-curve figure and the example-chips figure, plus the summary results they read. |
-| `results/` | Summary results of notebook 20 (`eval17_results.json`); no site locations. |
+| `results/` | Summary results of notebooks 20 (`eval17_results.json`) and 21 (`eval18_named_mounds.txt`); no site locations. |
 | `PRESPECIFICATION.md` | Hypotheses and decision rules written before each analysis round, with dates, and the deviations. |
 
 **Not included, on purpose:** site coordinates, site polygons, training-sample locations, score rasters and any file derived from EAMENA records. EAMENA's terms restrict the redistribution of site locations because of looting risk, and we apply the same rule to all sources. Everything can be regenerated from the original sources with the notebooks (see *Data sources*).
@@ -47,6 +47,7 @@ All notebooks run in Google Colab with Google Drive mounted. They read and write
 | 18 | `18_review_followups_2` | Learned baselines (RF on terrain only; RF on terrain + built-up share), precision to site footprints and Kvamme's gain, record source inside the Menze–Ur search footprint with size matching, recorded site types and retention by site size | eval16_review_followups |
 | 19 | `19_figure_maps_final` | Final score-map figure; locations known only from EAMENA-derived sources are not drawn | eval11b_maps_no_restricted |
 | 20 | `20_review_checks` | Distance bands of flags, budget and size control inside the Menze-Ur search area, open-land ranking, negative counts, transfer without elevation, second-region learned baselines, 5 km buffer | eval17_review_checks |
+| 21 | `21_site_names_check` | Counts settlement mounds outside the Khabur region by recorded type and name; transfer, within-region and second-region budget results for named mounds | eval18_site_names |
 
 Comments inside the notebooks sometimes refer to other notebooks by their working names (for example `eval07` or `dalga4_1a`); use the table above to map them. `eval05` was an internal audit notebook. It checked that the legacy composite definition in notebook 07 (`comp_pipeline`) and the features in `X.npy` match the original downloads pixel for pixel. It is not included because its result is reproduced by the known-answer checks inside notebooks 07 and 11.
 
@@ -70,6 +71,7 @@ Notebooks 07–18 and 20 accept two environment flags for testing without Earth 
 | Example image chips | 16 (figure assembled with `paper/make_fig_examples.py`) |
 | Composition of unmatched flags, precision to site footprints, distance bands | 17, 18, 20 |
 | Recorded site types, retention by site size (Section 2) | 18 |
+| Named mounds outside the Khabur region (Section 2, transfer, second region) | 21 |
 | Pre-specified hypotheses (Table 3) | headers of 07, 08 and 10; see `PRESPECIFICATION.md` |
 
 ## Data sources
